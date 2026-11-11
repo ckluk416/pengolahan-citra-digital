@@ -7,6 +7,7 @@ Topik: pemetaan genangan banjir pasca-Siklon Senyar di Aceh Utara dan Lhokseumaw
 | 1 | 22 Oktober 2026 | proposal topik, notebook preprocessing sampai peta genangan | 27.285 ha genangan baru, OA 0,886 dan kappa 0,711 terhadap Sentinel-2 |
 | 2 | 29 Oktober 2026 | uji sensitivitas tiga parameter preprocessing | filter speckle paling berpengaruh (9,0%), ambang selisih dan MMU di bawah 2,2% |
 | 3 | 4 November 2026 | durasi genangan dari deret waktu Sentinel-1 Desember 2025 | 68,6% surut dalam 6 hari, 3.098 ha bertahan 24 hari atau lebih |
+| 4 | 11 November 2026 | luas genangan per kecamatan dengan batas GADM | Aceh Utara 23.263 ha, Lhokseumawe 849 ha, 3.141 ha ternyata di Aceh Timur |
 
 ---
 
@@ -46,4 +47,23 @@ Notebook `notebook/durasi-genangan.ipynb` menerapkan pipeline yang sama ke empat
 
 Genangan surut cepat, enam hari sesudah banjir luasnya tinggal sekitar 30%. yang bertahan 24 hari atau lebih hampir semuanya lahan pertanian dan berbentuk petak persegi dekat pesisir. belum bisa dipastikan apakah itu genangan banjir yang tertahan atau petak sawah dan tambak yang memang sengaja digenangi, radar saja tidak bisa membedakannya. luas sempat naik lagi pada 15 sampai 16 Desember, kemungkinan dari hujan susulan atau pengairan sawah
 
-Rencana berikutnya: luas genangan per kecamatan, lalu memeriksa petak yang bertahan lama dengan citra tanggal yang sama tahun sebelumnya
+## 11 November 2026, Luas Genangan per Kecamatan
+
+Notebook `notebook/luas-per-kecamatan.ipynb` membagi peta genangan dan peta durasi ke kecamatan memakai batas GADM 4.1 level 3. poligon dirasterisasi ke grid 20 m yang sama dengan citra, lalu luas dihitung per nomor kecamatan. gabungan dua orbit menutup seluruh kotak kajian, jadi tidak perlu koreksi cakupan radar. tabel lengkapnya ada di `luas-genangan-per-kecamatan.csv`
+
+| kabupaten/kota | tergenang (ha) | persen luas di kotak |
+| --- | ---: | ---: |
+| Aceh Utara | 23.263 | 11,4% |
+| Lhokseumawe | 849 | 6,1% |
+| Aceh Timur | 3.141 | 11,1% |
+| Bener Meriah | 5 | 0,0% |
+
+![per kecamatan](../gambar/10-peta-genangan-per-kecamatan.png)
+
+Kotak kajian ternyata ikut memotong sebagian Aceh Timur, dan 11,5% genangan ada di sana, terutama Madat (1.651 ha). judul dan angka di proposal masih menyebut seluruh 27.285 ha sebagai Aceh Utara dan Lhokseumawe, jadi perlu dikoreksi
+
+Empat kecamatan teratas, Baktiya (4.194 ha), Lhoksukon (3.759 ha), Tanah Jambo Aye (2.427 ha), dan Baktiya Barat (2.236 ha), mencakup 46% genangan. persentase tertinggi ada di Syamtalira Aron (46,1%). genangan 24 hari atau lebih banyak di kecamatan pesisir, Baktiya sendiri 1.208 ha atau 39% dari seluruh genangan yang bertahan lama, jadi dugaan tambak dan sawah berair makin kuat. Lhokseumawe kecil angkanya karena kawasan terbangun tidak terdeteksi radar (double bounce), bukan karena kota tidak banjir
+
+Batas GADM bukan batas resmi BPS terbaru dan garis pantainya kasar, jadi angka ini untuk perbandingan antar kecamatan saja
+
+Rencana berikutnya: memeriksa petak yang bertahan lama dengan citra tanggal yang sama tahun sebelumnya, lalu membandingkan peta bahaya P5 dengan genangan sebenarnya
