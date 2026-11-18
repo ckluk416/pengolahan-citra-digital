@@ -8,6 +8,7 @@ Topik: pemetaan genangan banjir pasca-Siklon Senyar di Aceh Utara dan Lhokseumaw
 | 2 | 29 Oktober 2026 | uji sensitivitas tiga parameter preprocessing | filter speckle paling berpengaruh (9,0%), ambang selisih dan MMU di bawah 2,2% |
 | 3 | 4 November 2026 | durasi genangan dari deret waktu Sentinel-1 Desember 2025 | 68,6% surut dalam 6 hari, 3.098 ha bertahan 24 hari atau lebih |
 | 4 | 11 November 2026 | luas genangan per kecamatan dengan batas GADM | Aceh Utara 23.263 ha, Lhokseumawe 849 ha, 3.141 ha ternyata di Aceh Timur |
+| 5 | 18 November 2026 | genangan 24 hari atau lebih dibandingkan dengan musim yang sama 2024 | 47,9% juga berair di 2024, genangan banjir yang bertahan lama sekitar 1.100 sampai 1.600 ha |
 
 ---
 
@@ -66,4 +67,20 @@ Empat kecamatan teratas, Baktiya (4.194 ha), Lhoksukon (3.759 ha), Tanah Jambo A
 
 Batas GADM bukan batas resmi BPS terbaru dan garis pantainya kasar, jadi angka ini untuk perbandingan antar kecamatan saja
 
-Rencana berikutnya: memeriksa petak yang bertahan lama dengan citra tanggal yang sama tahun sebelumnya, lalu membandingkan peta bahaya P5 dengan genangan sebenarnya
+## 18 November 2026, Genangan Lama dan Tahun Sebelumnya
+
+Notebook `notebook/genangan-lama-vs-2024.ipynb` memeriksa 3.098 ha genangan yang bertahan 24 hari atau lebih dengan empat scene Sentinel-1A per orbit pada musim yang sama tahun 2024 (20 November sampai 2 Januari). ambang Otsu per orbit dari 2025 dipakai lagi karena orbit dan geometrinya sama. sebagai pembanding dipakai genangan singkat (kurang dari 6 hari) dan sawah yang tidak tergenang
+
+| kelompok | rata-rata frekuensi berair 2024 |
+| --- | ---: |
+| genangan lama | 39,5% |
+| genangan singkat | 22,8% |
+| sawah tidak tergenang | 9,7% |
+
+![2024 vs 2025](../gambar/13-genangan-lama-vs-2024.png)
+
+Dari 3.098 ha genangan lama, 1.483 ha (47,9%) berair di minimal dua dari empat scene 2024, 481 ha di satu scene, dan 1.134 ha tidak pernah. petak persegi dekat pesisir terlihat berair juga di 2024, jadi kemungkinan besar tambak atau sawah yang diairi untuk musim tanam dan kebetulan masih kering pada citra sebelum banjir. kelompok genangan lama di bagian barat hampir tidak berair di 2024, jadi lebih mungkin genangan banjir yang tertahan
+
+Artinya angka 3.098 ha di minggu durasi terlalu besar untuk genangan banjir yang bertahan lama, perkiraan yang lebih masuk akal sekitar 1.100 sampai 1.600 ha. angka ini masih kasar karena baru satu tahun pembanding dan Desember 2024 sendiri cukup basah, genangan singkat di 2024 berair 23% sampai 27%
+
+Rencana berikutnya: membandingkan peta bahaya P5 dengan genangan sebenarnya, lalu kalau waktunya cukup menambah tahun pembanding 2022 dan 2023
