@@ -9,6 +9,7 @@ Topik: pemetaan genangan banjir pasca-Siklon Senyar di Aceh Utara dan Lhokseumaw
 | 3 | 4 November 2026 | durasi genangan dari deret waktu Sentinel-1 Desember 2025 | 68,6% surut dalam 6 hari, 3.098 ha bertahan 24 hari atau lebih |
 | 4 | 11 November 2026 | luas genangan per kecamatan dengan batas GADM | Aceh Utara 23.263 ha, Lhokseumawe 849 ha, 3.141 ha ternyata di Aceh Timur |
 | 5 | 18 November 2026 | genangan 24 hari atau lebih dibandingkan dengan musim yang sama 2024 | 47,9% juga berair di 2024, genangan banjir yang bertahan lama sekitar 1.100 sampai 1.600 ha |
+| 6 | 25 November 2026 | model kerawanan P5 dijalankan ulang di Aceh Utara dan diuji dengan genangan Senyar | AUC 0,782, tapi elevasi sendiri lebih baik (0,871), jarak dari air dan TPI setara menebak |
 
 ---
 
@@ -83,4 +84,22 @@ Dari 3.098 ha genangan lama, 1.483 ha (47,9%) berair di minimal dua dari empat s
 
 Artinya angka 3.098 ha di minggu durasi terlalu besar untuk genangan banjir yang bertahan lama, perkiraan yang lebih masuk akal sekitar 1.100 sampai 1.600 ha. angka ini masih kasar karena baru satu tahun pembanding dan Desember 2024 sendiri cukup basah, genangan singkat di 2024 berair 23% sampai 27%
 
-Rencana berikutnya: membandingkan peta bahaya P5 dengan genangan sebenarnya, lalu kalau waktunya cukup menambah tahun pembanding 2022 dan 2023
+## 25 November 2026, Model Kerawanan P5 dan Genangan Senyar
+
+Notebook `notebook/kerawanan-p5-vs-genangan.ipynb` menjalankan ulang model harkat kerawanan dari P5 Task IV (jarak dari air, elevasi, TPI, NDVI, ambang Tabel 4 dan Tabel 5) di kotak kajian, memakai komposit median Landsat 8 dan 9 tahun 2024 dan NASADEM. hasilnya dibandingkan dengan peta genangan 27 sampai 28 November 2025
+
+| kelas kerawanan | luas (ha) | % kelas tergenang | % dari genangan |
+| --- | ---: | ---: | ---: |
+| 1 | 39.403 | 0,5% | 0,7% |
+| 2 | 85.367 | 10,6% | 33,2% |
+| 3 | 48.392 | 31,8% | 56,4% |
+| 4 | 6.054 | 43,9% | 9,7% |
+| 5 | 123 | 3,5% | 0,0% |
+
+![P5 vs genangan](../gambar/15-tergenang-per-harkat.png)
+
+Model searah dengan kenyataan, AUC skor jumlahnya 0,782. tapi kelas 4 dan 5 hanya menangkap 9,7% genangan, dan kalau batasnya diturunkan ke kelas 3 presisinya tinggal 0,330. dari empat variabel hanya elevasi yang berguna, AUC-nya sendiri 0,871, lebih tinggi dari gabungan keempatnya. jarak dari air (0,490) dan TPI (0,512) setara menebak, karena sungai di sini terlalu sempit untuk NDWI Landsat dan dataran rendahnya terlalu datar untuk TPI. NDVI (0,654) polanya terbalik di ujung, NDVI rendah isinya bangunan dan pantai yang memang tidak terlihat tergenang oleh radar
+
+Penjumlahan dengan bobot sama membuat tiga variabel lemah meratakan sinyal elevasi. ini menguatkan catatan di laporan P5 soal ambang jarak 200 m dan ambang TPI yang terlalu halus, sekarang dengan bukti dari banjir nyata
+
+Rencana berikutnya: menambah tahun pembanding 2022 dan 2023 untuk genangan lama, dan mencoba model kerawanan dengan bobot dari data (misalnya regresi logistik atau Random Forest) sebagai pembanding harkat P5
