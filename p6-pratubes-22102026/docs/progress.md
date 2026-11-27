@@ -10,6 +10,7 @@ Topik: pemetaan genangan banjir pasca-Siklon Senyar di Aceh Utara dan Lhokseumaw
 | 4 | 11 November 2026 | luas genangan per kecamatan dengan batas GADM | Aceh Utara 23.263 ha, Lhokseumawe 849 ha, 3.141 ha ternyata di Aceh Timur |
 | 5 | 18 November 2026 | genangan 24 hari atau lebih dibandingkan dengan musim yang sama 2024 | 47,9% juga berair di 2024, genangan banjir yang bertahan lama sekitar 1.100 sampai 1.600 ha |
 | 6 | 25 November 2026 | model kerawanan P5 dijalankan ulang di Aceh Utara dan diuji dengan genangan Senyar | AUC 0,782, tapi elevasi sendiri lebih baik (0,871), jarak dari air dan TPI setara menebak |
+| 7 | 27 November 2026 | genangan lama dibandingkan dengan musim hujan 2022 sampai 2024 dan kemarau 2025 | 42,4% berair berulang, 656 ha tidak pernah berair, genangan banjir tertahan 656 sampai 1.784 ha |
 
 ---
 
@@ -103,3 +104,21 @@ Model searah dengan kenyataan, AUC skor jumlahnya 0,782. tapi kelas 4 dan 5 hany
 Penjumlahan dengan bobot sama membuat tiga variabel lemah meratakan sinyal elevasi. ini menguatkan catatan di laporan P5 soal ambang jarak 200 m dan ambang TPI yang terlalu halus, sekarang dengan bukti dari banjir nyata
 
 Rencana berikutnya: menambah tahun pembanding 2022 dan 2023 untuk genangan lama, dan mencoba model kerawanan dengan bobot dari data (misalnya regresi logistik atau Random Forest) sebagai pembanding harkat P5
+
+## 27 November 2026, Genangan Lama dari Beberapa Musim
+
+Notebook `notebook/genangan-lama-multi-musim.ipynb` memperluas pemeriksaan minggu 18 November. genangan 24 hari atau lebih dibandingkan dengan empat periode, masing masing empat scene per orbit: musim hujan 2022, 2023, 2024 (akhir November sampai awal Januari) dan kemarau 2025 (Juli sampai Agustus). dua scene sempat gagal diunduh karena tile kosong dari server, jadi notebook sekarang mengulang unduhan sampai tiga kali
+
+| kelompok | hujan 2022 | hujan 2023 | hujan 2024 | kemarau 2025 |
+| --- | ---: | ---: | ---: | ---: |
+| genangan lama | 26,9% | 32,0% | 39,5% | 18,1% |
+| genangan singkat | 9,3% | 11,3% | 22,8% | 16,2% |
+| sawah tidak tergenang | 9,1% | 8,7% | 9,7% | 6,5% |
+
+![kategori genangan lama](../gambar/17-kategori-genangan-lama.png)
+
+Dari 3.098 ha genangan lama, 586 ha berair juga di kemarau, 728 ha berair di minimal dua musim hujan tapi kering di kemarau, 1.128 ha hanya sekali berair, dan 656 ha tidak pernah berair. jadi 42,4% punya pola berair berulang, lebih kecil dari perkiraan 47,9% minggu lalu karena musim hujan 2024 ternyata paling basah dari ketiganya. perkiraan genangan banjir yang benar benar tertahan sekarang 656 sampai 1.784 ha
+
+Pemisahan tambak dan sawah lewat kemarau tidak berhasil penuh. Juli sampai Agustus kemungkinan musim tanam gadu, jadi sawah yang ditanam dua kali setahun ikut berair, dan WorldCover juga tidak memisahkan tambak dari sawah. kategori pertama lebih tepat dibaca "berair di dua musim tanam atau tambak"
+
+Rencana berikutnya: memperbaiki proposal yang masih menyebut seluruh 27.285 ha sebagai Aceh Utara dan Lhokseumawe, lalu kalau waktunya cukup mencoba model kerawanan dengan bobot dari data sebagai pembanding harkat P5
