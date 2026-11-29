@@ -11,6 +11,7 @@ Topik: pemetaan genangan banjir pasca-Siklon Senyar di Aceh Utara dan Lhokseumaw
 | 5 | 18 November 2026 | genangan 24 hari atau lebih dibandingkan dengan musim yang sama 2024 | 47,9% juga berair di 2024, genangan banjir yang bertahan lama sekitar 1.100 sampai 1.600 ha |
 | 6 | 25 November 2026 | model kerawanan P5 dijalankan ulang di Aceh Utara dan diuji dengan genangan Senyar | AUC 0,782, tapi elevasi sendiri lebih baik (0,871), jarak dari air dan TPI setara menebak |
 | 7 | 27 November 2026 | genangan lama dibandingkan dengan musim hujan 2022 sampai 2024 dan kemarau 2025 | 42,4% berair berulang, 656 ha tidak pernah berair, genangan banjir tertahan 656 sampai 1.784 ha |
+| 8 | 29 November 2026 | proposal diperbarui dengan hasil minggu 1 sampai 7 | judul dan batasan area dikoreksi, rumusan masalah 5 sampai 8 ditambahkan |
 
 ---
 
@@ -122,3 +123,11 @@ Dari 3.098 ha genangan lama, 586 ha berair juga di kemarau, 728 ha berair di min
 Pemisahan tambak dan sawah lewat kemarau tidak berhasil penuh. Juli sampai Agustus kemungkinan musim tanam gadu, jadi sawah yang ditanam dua kali setahun ikut berair, dan WorldCover juga tidak memisahkan tambak dari sawah. kategori pertama lebih tepat dibaca "berair di dua musim tanam atau tambak"
 
 Rencana berikutnya: memperbaiki proposal yang masih menyebut seluruh 27.285 ha sebagai Aceh Utara dan Lhokseumawe, lalu kalau waktunya cukup mencoba model kerawanan dengan bobot dari data sebagai pembanding harkat P5
+
+## 29 November 2026, Pembaruan Proposal
+
+`proposal-pratubes.md` diperbarui jadi draft kedua. judul sekarang menyebut Aceh Utara, Lhokseumawe, dan sebagian Aceh Timur, karena 11,5% genangan ada di Aceh Timur. batasan area menjelaskan bahwa kotak kajian tidak mengikuti batas administrasi
+
+Rumusan masalah ditambah empat pertanyaan yang sudah dikerjakan: durasi genangan, luas per kecamatan, asal genangan yang bertahan lama, dan uji model kerawanan P5. tabel data dan metode ditambah sumber dan tahap yang dipakai sejak 29 Oktober (deret Sentinel-1 2022 sampai 2025, Landsat 2024, NASADEM, GADM). bagian hasil sekarang memuat ringkasan keenam analisis lanjutan, termasuk koreksi alasan pemilihan filter Lee 7x7 dari uji sensitivitas
+
+Rencana berikutnya: model kerawanan dengan bobot dari data (regresi logistik) sebagai pembanding harkat P5, sambil menunggu ketentuan tubes
