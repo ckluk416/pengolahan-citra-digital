@@ -12,6 +12,7 @@ Topik: pemetaan genangan banjir pasca-Siklon Senyar di Aceh Utara dan Lhokseumaw
 | 6 | 25 November 2026 | model kerawanan P5 dijalankan ulang di Aceh Utara dan diuji dengan genangan Senyar | AUC 0,782, tapi elevasi sendiri lebih baik (0,871), jarak dari air dan TPI setara menebak |
 | 7 | 27 November 2026 | genangan lama dibandingkan dengan musim hujan 2022 sampai 2024 dan kemarau 2025 | 42,4% berair berulang, 656 ha tidak pernah berair, genangan banjir tertahan 656 sampai 1.784 ha |
 | 8 | 29 November 2026 | proposal diperbarui dengan hasil minggu 1 sampai 7 | judul dan batasan area dikoreksi, rumusan masalah 5 sampai 8 ditambahkan |
+| 9 | 2 Desember 2026 | model kerawanan berbobot data (regresi logistik dan random forest) dengan partisi blok spasial | AUC random forest 0,935 terhadap harkat P5 0,782 dan elevasi 0,886; optimisme partisi acak hanya +0,011 sampai +0,017 |
 
 ---
 
@@ -131,3 +132,26 @@ Rencana berikutnya: memperbaiki proposal yang masih menyebut seluruh 27.285 ha s
 Rumusan masalah ditambah empat pertanyaan yang sudah dikerjakan: durasi genangan, luas per kecamatan, asal genangan yang bertahan lama, dan uji model kerawanan P5. tabel data dan metode ditambah sumber dan tahap yang dipakai sejak 29 Oktober (deret Sentinel-1 2022 sampai 2025, Landsat 2024, NASADEM, GADM). bagian hasil sekarang memuat ringkasan keenam analisis lanjutan, termasuk koreksi alasan pemilihan filter Lee 7x7 dari uji sensitivitas
 
 Rencana berikutnya: model kerawanan dengan bobot dari data (regresi logistik) sebagai pembanding harkat P5, sambil menunggu ketentuan tubes
+
+## 2 Desember 2026, Model Kerawanan Berbobot Data
+
+Notebook `notebook/kerawanan-berbobot-data.ipynb` melatih regresi logistik dan random forest dengan empat variabel P5 dalam nilai aslinya, label genangan Senyar, dan area uji yang sama dengan minggu 25 November tanpa kawasan terbangun (174.402 ha). rancangannya sama dengan rencana di laporan Metodologi Penelitian: empat skema partisi (acak, blok 1, 2, 4 km dengan pita penyangga 200 m) dan lima seed, total 40 run pelatihan. `scikit-learn` ditambahkan ke `pyproject.toml` untuk ini
+
+| model | AUC blok uji 2 km | F1 |
+| --- | ---: | ---: |
+| B1 harkat P5 | 0,776 sampai 0,788 | 0,154 sampai 0,171 |
+| B2 elevasi saja | 0,879 sampai 0,892 | 0,486 sampai 0,634 |
+| M1 regresi logistik | 0,902 sampai 0,914 | 0,560 sampai 0,702 |
+| M2 random forest | 0,928 sampai 0,940 | 0,594 sampai 0,718 |
+
+![perbandingan model](../gambar/18-rq1-perbandingan-model.png)
+
+Random forest mengungguli model harkat (+0,149 sampai +0,159) dan elevasi saja (+0,036 sampai +0,056) di kelima seed dengan bootstrap per blok dan koreksi Holm. regresi logistik juga unggul, tapi selisihnya terhadap elevasi saja tipis (+0,015 sampai +0,029, satu seed intervalnya masih memuat nol)
+
+Partisi acak hanya sedikit lebih optimistis dari partisi blok: +0,011 (2 km) dan +0,017 (4 km) untuk random forest, dan tidak signifikan untuk regresi logistik. urutan model tidak berubah di semua skema, tapi partisi acak menyembunyikan variasi antar wilayah uji (simpangan baku 0,000 dibandingkan 0,004 sampai 0,007)
+
+Elevasi paling berpengaruh, disusul NDVI dan jarak dari air, sedangkan TPI hampir nol dan bisa dibuang tanpa menurunkan AUC. jarak dari air yang sendirian setara menebak ternyata berguna di random forest, jadi hubungannya dengan genangan tidak searah dan tidak bisa ditangkap harkat yang naik terus
+
+Hasil ini sekaligus menjadi hasil eksperimen utama untuk laporan Metodologi Penelitian
+
+Rencana berikutnya: menguji model ini pada banjir Aceh Utara Oktober 2022 sebagai uji lintas kejadian
