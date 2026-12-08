@@ -14,6 +14,7 @@ Topik: pemetaan genangan banjir pasca-Siklon Senyar di Aceh Utara dan Lhokseumaw
 | 8 | 29 November 2026 | proposal diperbarui dengan hasil minggu 1 sampai 7 | judul dan batasan area dikoreksi, rumusan masalah 5 sampai 8 ditambahkan |
 | 9 | 2 Desember 2026 | model kerawanan berbobot data (regresi logistik dan random forest) dengan partisi blok spasial | AUC random forest 0,935 terhadap harkat P5 0,782 dan elevasi 0,886; optimisme partisi acak hanya +0,011 sampai +0,017 |
 | 10 | 8 Desember 2026 | average precision (luas kurva precision-recall) ditambahkan ke model kerawanan | AP random forest 0,715 terhadap prevalensi 0,160; regresi logistik tidak lagi unggul atas elevasi saja; optimisme partisi acak +0,037 sampai +0,071 |
+| 11 | 8 Desember 2026 | draft artikel Bab 1 sampai 5 dari hasil minggu 1 sampai 10 | fokus pada model kerawanan berbobot data, peta genangan sebagai label; 5 tabel, 5 gambar, 27 rujukan |
 
 ---
 
@@ -176,3 +177,13 @@ Random forest tetap unggul atas kedua baseline di kelima seed, dengan jarak yang
 Optimisme partisi acak untuk random forest naik jadi +0,037 (2 km) dan +0,071 (4 km), sekitar tiga sampai empat kali selisih AUC, keduanya signifikan (p = 0,031). kesimpulan untuk random forest tidak berubah, tapi AP menunjukkan bahwa sebagian perbedaan tersamar bila hanya AUC yang dilaporkan, dan keunggulan regresi logistik atas elevasi saja ternyata bergantung pada metrik
 
 Rencana berikutnya: menyusun draft artikel Bab 1 sampai 5 dari hasil minggu 1 sampai 10
+
+## 8 Desember 2026, Draft Artikel
+
+Draft pertama artikel ada di `draft-artikel.md`, dengan salinan Word `draft-artikel.docx` yang dibuat dengan pandoc. alurnya mengikuti arahan coaching: pendahuluan (masalah, solusi peneliti sebelumnya, celah, usulan, RQ dan hipotesis), tinjauan pustaka dengan tabel baseline, metode, hasil dan pembahasan, lalu kesimpulan
+
+Fokus artikel dipilih pada model kerawanan berbobot data, karena bagian ini yang punya baseline dan uji statistik. peta genangan, validasi Sentinel-2, dan uji sensitivitas masuk ke metode dan subbab hasil pertama sebagai sumber label. durasi genangan, luas per kecamatan, dan genangan yang bertahan lama tidak dimasukkan, dan bisa menjadi naskah terpisah
+
+Yang masih perlu dilengkapi: afiliasi, rujukan contoh pemetaan kerawanan berbasis skoring di Indonesia dan sumber asli Tabel 4 dan 5 modul P5, verifikasi halaman Holm (1979), serta membaca naskah lengkap enam rujukan yang baru dicek dari abstraknya
+
+Rencana berikutnya: revisi sesudah coaching, lalu uji lintas kejadian pada banjir Aceh Utara Oktober 2022 bila waktu masih ada
