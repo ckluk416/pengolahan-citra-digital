@@ -13,6 +13,7 @@ Topik: pemetaan genangan banjir pasca-Siklon Senyar di Aceh Utara dan Lhokseumaw
 | 7 | 27 November 2026 | genangan lama dibandingkan dengan musim hujan 2022 sampai 2024 dan kemarau 2025 | 42,4% berair berulang, 656 ha tidak pernah berair, genangan banjir tertahan 656 sampai 1.784 ha |
 | 8 | 29 November 2026 | proposal diperbarui dengan hasil minggu 1 sampai 7 | judul dan batasan area dikoreksi, rumusan masalah 5 sampai 8 ditambahkan |
 | 9 | 2 Desember 2026 | model kerawanan berbobot data (regresi logistik dan random forest) dengan partisi blok spasial | AUC random forest 0,935 terhadap harkat P5 0,782 dan elevasi 0,886; optimisme partisi acak hanya +0,011 sampai +0,017 |
+| 10 | 8 Desember 2026 | average precision (luas kurva precision-recall) ditambahkan ke model kerawanan | AP random forest 0,715 terhadap prevalensi 0,160; regresi logistik tidak lagi unggul atas elevasi saja; optimisme partisi acak +0,037 sampai +0,071 |
 
 ---
 
@@ -155,3 +156,23 @@ Elevasi paling berpengaruh, disusul NDVI dan jarak dari air, sedangkan TPI hampi
 Hasil ini sekaligus menjadi hasil eksperimen utama untuk laporan Metodologi Penelitian
 
 Rencana berikutnya: menguji model ini pada banjir Aceh Utara Oktober 2022 sebagai uji lintas kejadian
+
+## 8 Desember 2026, Average Precision
+
+Hanya 15,6% area uji yang tergenang, jadi AUC ikut menilai urutan di antara piksel kering yang jumlahnya jauh lebih banyak. notebook `kerawanan-berbobot-data.ipynb` sekarang juga menghitung average precision (AP), yaitu luas di bawah kurva precision-recall, dengan uji yang sama seperti AUC (bootstrap blok untuk perbandingan model, Wilcoxon untuk skema partisi). tidak ada model yang dilatih ulang, karena peluang tiap piksel uji sudah tersimpan dari 40 run sebelumnya
+
+| model | AP blok uji 2 km (rata rata ± simpangan baku 5 seed) |
+| --- | ---: |
+| model acak (prevalensi) | 0,160 |
+| B1 harkat P5 | 0,335 ± 0,047 |
+| B2 elevasi saja | 0,529 ± 0,076 |
+| M1 regresi logistik | 0,548 ± 0,070 |
+| M2 random forest | 0,715 ± 0,020 |
+
+![average precision](../gambar/21-average-precision.png)
+
+Random forest tetap unggul atas kedua baseline di kelima seed, dengan jarak yang lebih lebar dari AUC (+0,085 sampai +0,269 terhadap elevasi saja). regresi logistik masih unggul atas harkat P5, tapi tidak lagi atas elevasi saja: tidak ada seed yang menolak H0, padahal dengan AUC 4 dari 5 seed menolak. pada recall rendah, elevasi saja justru lebih presisi
+
+Optimisme partisi acak untuk random forest naik jadi +0,037 (2 km) dan +0,071 (4 km), sekitar tiga sampai empat kali selisih AUC, keduanya signifikan (p = 0,031). kesimpulan untuk random forest tidak berubah, tapi AP menunjukkan bahwa sebagian perbedaan tersamar bila hanya AUC yang dilaporkan, dan keunggulan regresi logistik atas elevasi saja ternyata bergantung pada metrik
+
+Rencana berikutnya: menyusun draft artikel Bab 1 sampai 5 dari hasil minggu 1 sampai 10
